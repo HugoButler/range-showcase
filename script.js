@@ -214,42 +214,6 @@
     });
   }
 
-  // Modal
-  function initModal() {
-    const overlay = document.getElementById("modalOverlay");
-    const closeBtn = document.getElementById("modalClose");
-
-    function openModal(product) {
-      document.getElementById("modalImage").innerHTML =
-        `<img src="${product.image}" alt="${product.name}">`;
-      document.getElementById("modalCollection").textContent = product.collection;
-      document.getElementById("modalName").textContent = product.name;
-      document.getElementById("modalColour").textContent = "Colour: " + product.colour;
-      overlay.classList.add("active");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal() {
-      overlay.classList.remove("active");
-      document.body.style.overflow = "";
-    }
-
-    closeBtn.addEventListener("click", closeModal);
-    overlay.addEventListener("click", function(e) {
-      if (e.target === overlay) closeModal();
-    });
-
-    // Delegate click on product cards
-    document.getElementById("productGrid").addEventListener("click", function(e) {
-      const card = e.target.closest(".product-card");
-      if (!card) return;
-      const idx = Array.from(card.parentNode.children).indexOf(card);
-      const filtered = getFilteredProducts();
-      const visible = filtered.slice(0, visibleCount);
-      if (visible[idx]) openModal(visible[idx]);
-    });
-  }
-
   // Init
   function init() {
     PRODUCTS.sort((a, b) => a.collection.localeCompare(b.collection) || a.name.localeCompare(b.name));
@@ -259,7 +223,6 @@
     initFiltersToggle();
     initLoadMore();
     initSearch();
-    initModal();
   }
 
   if (document.readyState === "loading") {
